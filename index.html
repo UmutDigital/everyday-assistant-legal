@@ -16,7 +16,7 @@
 <body>
   <h1>Privacy Policy — 24nedo</h1>
   <p class="meta">
-    <strong>Effective Date:</strong> December 20, 2026 &middot;
+    <strong>Effective Date:</strong> December 21, 2026 &middot;
     <strong>Data Controller / Publisher:</strong> Umut Digital &middot;
     <strong>Privacy &amp; Support Contact:</strong> <a href="mailto:umutdigital.support@gmail.com">umutdigital.support@gmail.com</a>
   </p>
@@ -38,7 +38,7 @@
   <p>Your personal app data is stored <strong>locally on your device</strong> and is not uploaded to Umut Digital servers:</p>
   <ul>
     <li><strong>Belongings &amp; Photos:</strong> Item names, location notes, optional photos, and location history you save in <em>Remember an Item</em> and <em>Find My Items</em> are stored locally in an AES-256-GCM encrypted vault protected by an Android Keystore key.</li>
-    <li><strong>Preferences &amp; Local State:</strong> Display size, dark/light color mode, high-contrast image preference, selected language, offline voice speed/volume, local policy acknowledgment timestamp, and local test referral preview state.</li>
+    <li><strong>Preferences &amp; Local State:</strong> Display size, dark/light color mode, high-contrast image preference, selected language, offline voice speed/volume, local policy acknowledgment timestamp, and cached subscription entitlement state.</li>
   </ul>
   <p>Android cloud auto-backup is disabled for this app (<code>allowBackup="false"</code>) so your private app records are not automatically backed up to cloud storage by the operating system.</p>
 
@@ -58,9 +58,11 @@
     <li><strong>Google Play Billing Library &amp; Google DataTransport:</strong> Bundled Google ML Kit and Google Play Billing components include Google DataTransport, which may collect and transmit library diagnostics, app performance metrics, and device or app initialization identifiers to <strong>Google LLC</strong> for service reliability, diagnostics, and library initialization when an Internet connection is available, in accordance with <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google's Privacy Policy</a>.</li>
   </ul>
 
-  <h2>6. Closed-Beta &amp; Subscription Status</h2>
-  <p>During closed-beta testing, <strong>live payments and real subscription billing are disabled</strong> and no charges are made. All closed-beta app features (<em>Remember an Item</em>, <em>Find My Items</em>, <em>Read and Enlarge</em>, encrypted backup export/restore, and accessibility/language settings) are unlocked for testers and reviewers at no cost. 24nedo is <strong>completely ad-free</strong> and contains no advertising SDKs.</p>
-  <p>When live Google Play subscriptions are enabled in a future release, payment processing will be handled by Google Play under Google's terms and privacy policy, covering a 3-day free trial (up to 3 items and 3 photographs) and six paid plans: Premium Monthly ($6.99/month, up to 50 items and 50 photographs), Upgrade Monthly ($12.99/month, up to 100 items and 100 photographs), Unlimited Monthly ($19.99/month, unlimited items and photographs), Unlimited Annual ($49.99/year, unlimited items and up to 500 photographs), Unlimited Plus Annual ($99.99/year, unlimited items and photographs), and Family Annual ($199.99/year for 4 separate accounts and phones, unlimited items and photographs). When a subscription verifier is configured, it checks device proof and purchase identifiers for entitlement only and never receives your saved items or photos. Saved items and photographs are <strong>never deleted</strong> when a subscription expires or downgrades; viewing, searching (<em>Find My Items</em>), encrypted export, and deletion of already-saved belongings remain available regardless of subscription status.</p>
+  <h2>6. Free Trial &amp; Google Play Subscriptions</h2>
+  <p>24nedo is <strong>completely ad-free</strong> and includes an independent <strong>3-day starter free trial</strong> (up to 3 saved items and 3 photographs) with no payment required and no automatic charge.</p>
+  <p>Optional paid subscriptions are processed by <strong>Google Play</strong> under Google's terms and privacy policy across five available plans (pricing is shown in your local Google Play currency inside the app): <strong>Premium Monthly</strong> (up to 50 items and 50 photographs), <strong>Upgrade Monthly</strong> (up to 100 items and 100 photographs), <strong>Unlimited Monthly</strong> (unlimited items and photographs), <strong>Unlimited Annual</strong> (unlimited items and up to 500 photographs), and <strong>Unlimited Plus Annual</strong> (unlimited items and photographs).</p>
+  <p>To verify active subscriptions, renewals, cancellations, refunds, and revocations, 24nedo sends only your device's hardware-backed public key/proof, a cryptographic challenge, and the Google Play purchase token over HTTPS to our Cloudflare Worker entitlement service (<code>nedo24-billing</code>), which validates the purchase with the Google Play Developer API and stores a SHA-256 hash of the purchase token, an AES-256-GCM encrypted token for scheduled/RTDN reconciliation, product/plan identifiers, subscription state, and expiration timestamp in an isolated Neon Postgres database. Your saved items, location notes, and photographs are <strong>never</strong> transmitted to Cloudflare or Neon.</p>
+  <p>Saved items and photographs are <strong>never deleted</strong> when a trial or subscription expires or downgrades; viewing, searching (<em>Find My Items</em>), encrypted export, and deletion of already-saved belongings remain available offline and regardless of subscription status.</p>
 
   <h2>7. Optional User-Initiated Exports, Sharing &amp; Support Emails</h2>
   <ul>
@@ -72,6 +74,7 @@
   <ul>
     <li><strong>In-App Data:</strong> Local records remain on your device until you delete individual items inside the app, clear app data in Android Settings, or uninstall 24nedo.</li>
     <li><strong>Exported Backup Files:</strong> Any backup file you manually export to device storage, SD card, email, or cloud storage remains outside the app even after you uninstall 24nedo, until you manually delete that file.</li>
+    <li><strong>Subscription Verification Records:</strong> Hashed and AES-256-GCM encrypted purchase tokens, product/plan IDs, subscription status, and expiration timestamps are retained in our Neon Postgres database only as needed to verify active entitlements, renewals, refunds, and revocations.</li>
     <li><strong>Support Emails:</strong> Support correspondence sent to <a href="mailto:umutdigital.support@gmail.com">umutdigital.support@gmail.com</a> is retained for up to 12 months after your inquiry is resolved (or deleted earlier upon request, unless retention is required by applicable law).</li>
   </ul>
 
@@ -97,6 +100,7 @@
   <p>We may update this Privacy Policy from time to time to reflect app updates, new features (such as enabling live Google Play subscriptions), or legal requirements. When we make changes, we will update the <strong>Effective Date</strong> at the top of this page and publish the revised policy at our public privacy policy URL before the changes take effect.</p>
   <h3>Version History</h3>
   <ul>
+    <li><strong>December 21, 2026:</strong> Updated for production Google Play subscriptions (five active plans, 3-day starter trial, Cloudflare Worker + Neon Postgres entitlement verification, and encrypted purchase-token storage); removed all closed-beta and test-referral preview references.</li>
     <li><strong>December 20, 2026:</strong> Updated for the simplified three-feature 24nedo (<em>Remember an Item</em>, <em>Find My Items</em>, <em>Read and Enlarge</em>); removed all fitness, exercise, workout, step-counting, and movement-reminder descriptions and permissions.</li>
     <li><strong>November 29, 2026:</strong> Initial closed-beta Privacy Policy published for 24nedo (<code>1.0-closedbeta</code>).</li>
   </ul>
